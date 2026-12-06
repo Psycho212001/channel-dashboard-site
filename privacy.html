@@ -22,11 +22,12 @@
 
   <h2>What the app accesses</h2>
   <p>When you connect a platform, you sign in on that platform's own login page and allow
-  read-only access. The app then reads, for the account you connected:</p>
+  access. The app then reads, for the account you connected:</p>
   <ul>
-    <li><strong>YouTube</strong> (Google permission "View your YouTube account"): your channel's
+    <li><strong>YouTube</strong> (Google permissions "View your YouTube account" and "View YouTube
+      Analytics reports"): your channel's
       name and picture, subscriber and view counts, and your recent uploads with their titles,
-      dates, views, likes and comments counts.</li>
+      dates, views, likes and comments counts, and views, watch time and subscribers per day.</li>
     <li><strong>Twitch</strong>: your channel's name and picture, whether you are live and your
       viewer count, your follower count, and your recent videos with their view counts.</li>
     <li><strong>Instagram</strong> (permissions "instagram_business_basic" and
@@ -40,7 +41,21 @@
       comments and shares. To draw a follower graph, the app writes your follower and likes counts
       down once a day, on your computer only.</li>
   </ul>
-  <p>The app never posts, uploads, edits, deletes or sends messages on your behalf.</p>
+  <h2>Posting videos</h2>
+  <p>The app's Post screen uploads a video only when you pick it, write its title and caption,
+  choose the platforms and click Post. Each upload goes directly from your computer to that
+  platform, using these extra permissions:</p>
+  <ul>
+    <li><strong>YouTube</strong> (Google permission "Manage your YouTube videos", scope
+      "youtube.upload"): uploads the video to your channel as private.</li>
+    <li><strong>TikTok</strong> (scope "video.upload"): sends the video to your TikTok app's drafts,
+      where you finish and post it yourself.</li>
+    <li><strong>Instagram</strong> (permission "instagram_business_content_publish"): publishes the
+      video as a Reel with your caption.</li>
+  </ul>
+  <p>Apart from that, the app never posts, uploads, edits, deletes or sends messages on your
+  behalf. It keeps a short list of what you posted from it (title, date and links) on your
+  computer only.</p>
 
   <h2>Where your data goes</h2>
   <ul>
@@ -57,7 +72,8 @@
   <p>Channel Dashboard's use and transfer of information received from Google APIs adheres to the
   <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
   User Data Policy</a>, including the Limited Use requirements. Data from Google is used only to
-  show you your own YouTube statistics in the app.</p>
+  show you your own YouTube statistics in the app, and the upload permission only to upload the
+  videos you choose to post.</p>
 
   <h2 id="delete">Removing access and deleting data</h2>
   <ul>
