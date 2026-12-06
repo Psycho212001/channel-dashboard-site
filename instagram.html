@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Connecting Instagram – Channel Dashboard</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1 id="title">Connecting Instagram…</h1>
+  </header>
+  <p id="text">Handing your Instagram login back to Channel Dashboard on this computer.</p>
+</main>
+<script>
+  // Instagram sends logins only to https pages, so it sends them here. The app put the
+  // local port it listens on at the start of the login's state ("<port>-<random>"),
+  // so this page passes the login on to http://127.0.0.1:<port>/ on the same computer.
+  // Nothing is stored or sent anywhere else.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var port = (params.get('state') || '').split('-')[0];
+    if (/^[0-9]{2,5}$/.test(port) && Number(port) > 1023 && Number(port) < 65536) {
+      location.replace('http://127.0.0.1:' + port + '/' + location.search);
+    } else {
+      document.getElementById('title').textContent = 'Nothing to connect here';
+      document.getElementById('text').textContent =
+        'This page finishes an Instagram login started in Channel Dashboard. Start it from the app with Connect.';
+    }
+  })();
+</script>
+</body>
+</html>
